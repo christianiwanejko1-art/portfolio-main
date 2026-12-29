@@ -1,0 +1,109 @@
+import styled from "styled-components";
+
+const ProjectContainer = styled.div`
+    display: grid;
+    grid-template-columns: repeat(9,minmax(0, 1fr));
+    width: min-content:
+    max-width: 100%;
+`
+
+const ProjectDetails = styled.div`
+    text-align: center;
+    grid-column: 3 / 8;
+    padding: 124px 0;
+    `
+
+const ProjectH2 = styled.h2`
+    font-size: 40px;
+    padding: 16px;
+`
+
+const ProjectP = styled.p`
+    padding: 32px;
+    color: #73737a;
+`
+
+const ProjectStackBtn = styled.h2`
+    border: 2px solid #27272A;
+    padding: 16px;
+    border-radius: 16px;
+    margin-right: 16px;ss
+    width: max-content;
+    margin: 8px;
+`
+
+const ProjectDetail = styled.h2`
+    color: #FAFAFA;
+    border: 2px solid #27272A;
+    padding: 16px;
+    border-radius: 124px;
+    margin-right: 16px;
+    width: max-content;
+    margin: 0 auto;
+    font-weight: lighter;
+    margin-bottom: 32px;
+
+`
+
+const ProjectStackDiv = styled.div`
+    display: flex;
+    flex-wrap: wrap;
+`
+
+function ProjectStackBtns({ stack }) {
+    return (
+        <ProjectStackDiv>
+        {stack.map((skill)=>(
+            <ProjectStackBtn>{ skill }</ProjectStackBtn>
+        ))}
+        </ProjectStackDiv>
+    )
+}
+
+const ProjectImgContainer = styled.div`
+    grid-column: 2 / 9;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 16px;
+`
+
+const ProjectImg = styled.img`
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+    object-position: center;
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    border: 2px solid #27272A;
+`
+
+function ProjectImages({ images }){
+
+    return (
+        <ProjectImgContainer>
+        {images.map((image)=>(
+            <ProjectImg src={ image }/>
+        ))}
+        </ProjectImgContainer>
+    )
+}
+
+function Project({ name, introduction, stack, images, features, process, architecture, challenges, link }) {
+    
+
+    return (
+        <ProjectContainer>
+            <ProjectDetails>
+                <ProjectDetail>Project detail</ProjectDetail>
+                <ProjectH2>{ name }</ProjectH2>
+                <ProjectP>{ introduction }</ProjectP>
+                <ProjectStackBtns stack={ stack }>
+                </ProjectStackBtns>
+            </ProjectDetails>
+            <ProjectImages images={ images }>
+            </ProjectImages>
+        </ProjectContainer>
+    )
+}
+
+export default Project;

@@ -1,5 +1,3 @@
-import styled from "styled-components";
-
 const SkillsHome = ["Front-end engineering", "HTML5", "CSS3", "JavaScript", "React", "Node.js", "Stripe", "JSON"]
 
 const Skills = [
