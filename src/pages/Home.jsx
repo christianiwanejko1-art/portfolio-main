@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
+
 const SkillsHome = ["Front-end engineering", "HTML5", "CSS3", "JavaScript", "React", "Node.js", "Stripe", "JSON"]
 
 const Skills = [
-    { projectName: "Glenmalter", imgSource: "src/assets/glenmalter.png" ,skills: ["Front-end engineering", "HTML5", "CSS3", "JavaScript", "React", "Node.js", "Stripe", "JSON"]}
+    { projectName: "Glenmalter", imgSource: "images/glenmalter.png" ,skills: ["Front-end engineering", "HTML5", "CSS3", "JavaScript", "React", "Node.js", "Stripe", "JSON"]}
 ];
 
 function Home() {
@@ -19,9 +21,9 @@ function Home() {
                     ))}
                 </div>
                 <div id="homeCta">
-                    <button>View my work<img src="src\assets\arrow.png" /></button>
-                    <a href="https://github.com/christianiwanejko1-art" target="_blank"><img class="icon" src="src\assets\git.png"/></a>
-                    <a href="https://uk.linkedin.com/in/christian-iwanejko-0aab181ab" target="_blank"><img class="icon" src="src\assets\linkedin.png"/></a>      
+                    <button>View my work<img src="/images/arrow.png" /></button>
+                    <a href="https://github.com/christianiwanejko1-art" target="_blank"><img class="icon" src="/images/git.png"/></a>
+                    <a href="https://uk.linkedin.com/in/christian-iwanejko-0aab181ab" target="_blank"><img class="icon" src="/images/linkedin.png"/></a>      
                 </div>
             </div>
         <div id="homeAbout">
@@ -58,7 +60,9 @@ function Home() {
         <div id="projectsInner">
             <div class="project">
                 <div class="projectImgContainer">  
+                    <Link to="projects/glenmalter">
                     <div class="projectImg" id="project1"></div>
+                    </Link>
                 </div>
                 <h2 class="projectTitle">Glenmalter</h2>
                 <div class="projectSkills">
@@ -70,8 +74,10 @@ function Home() {
                 <p>An online storefront with shopping cart and payment integration.</p>
             </div>
             <div class="project">
-                <div class="projectImgContainer">  
+                <div class="projectImgContainer">
+                    <Link to="projects/ravegg">
                     <div class="projectImg" id="project2"></div>
+                    </Link>
                 </div>
                 <h2 class="projectTitle">Rave.gg</h2>
                 <div class="projectSkills">

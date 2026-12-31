@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import Button from "./Button";
 
 const ProjectContainer = styled.div`
     display: grid;
@@ -27,7 +28,7 @@ const ProjectStackBtn = styled.h2`
     border: 2px solid #27272A;
     padding: 16px;
     border-radius: 16px;
-    margin-right: 16px;ss
+    margin-right: 16px;
     width: max-content;
     margin: 8px;
 `
@@ -48,6 +49,8 @@ const ProjectDetail = styled.h2`
 const ProjectStackDiv = styled.div`
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
+    padding: 32px;
 `
 
 function ProjectStackBtns({ stack }) {
@@ -65,12 +68,13 @@ const ProjectImgContainer = styled.div`
     display: grid;
     grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 16px;
+    margin-bottom: 124px;
 `
 
 const ProjectImg = styled.img`
     object-fit: cover;
     aspect-ratio: 4 / 3;
-    object-position: center;
+    object-position: left;
     display: block;
     width: 100%;
     border-radius: 8px;
@@ -88,6 +92,119 @@ function ProjectImages({ images }){
     )
 }
 
+const ProjectFeaturesContainer = styled.div`
+    grid-row: 3;
+    grid-column: 3 / 8;
+    margin-bottom: 62px;
+`
+
+const ProjectFeaturesH2 = styled.h2`
+    padding: 8px 0;
+    font-weight: lighter;
+`
+
+const ProjectFeaturesP = styled.p`
+    padding: 8px 0;
+    color: rgb(115, 115, 122);
+`
+
+const ProjectFeaturesHR = styled.hr`
+    border: 1px solid rgb(39, 39, 42);
+    margin: 16px 0;
+`
+
+const ProjectTitle = styled.h2`
+    padding: 16px 0;
+    font-size: 24px;
+`
+
+function ProjectFeatures({ features }) {
+
+    return (       
+        <>
+        <ProjectFeaturesContainer>        
+            <ProjectTitle>Key features</ProjectTitle>
+            {features.map((feature)=>(
+                Object.entries(feature).map(([key, value]) => (
+                    <>
+                        <ProjectFeaturesH2>{ key } </ProjectFeaturesH2>
+                        <ProjectFeaturesP>{ value }</ProjectFeaturesP>
+                        <ProjectFeaturesHR></ProjectFeaturesHR>
+                    </>
+                ))
+            ))}
+        </ProjectFeaturesContainer>
+        </>
+    )
+}
+
+const ProjectProcessP = styled.p`
+    color: rgb(115, 115, 122);
+    margin-bottom: 16px;
+    padding: 8px 0;
+`
+
+const ProjectProcessContainer = styled.div`
+    grid-column: 3 / 8;
+    margin-bottom: 62px;
+`
+
+function ProjectProcess({ process }) {
+    return(
+    <ProjectProcessContainer>
+        <ProjectTitle>My solution</ProjectTitle>
+    {process.map((indProcess)=>(
+        <ProjectProcessP>{ indProcess }</ProjectProcessP>
+    ))}
+    </ProjectProcessContainer>
+    )
+
+}
+
+const ProjectArc = styled.div`
+    grid-column: 3 / 8;
+    margin-bottom: 62px;
+
+`
+
+const ProjectArcImg = styled.img`
+    max-height: 700px;
+    width: 100%;
+    object-fit: contain;
+    object-position: center;
+`
+const ProjectChallengesContainer = styled.div`
+    grid-column: 3 / 8;
+    margin-bottom: 62px;
+`
+
+// function ProjectChallenges({ challenges }) {
+//     return(
+//         <ProjectChallengesContainer>
+//         {challenges.map((challenge)=>(
+//             Object.entries(challenge).map(([key, value]) => (
+//                 <h1>{ key }</h1>
+//             )}
+//         </ProjectChallengesContainer>
+//     )
+// }
+
+function ProjectChallenges({ challenges }) {
+    return (
+        <ProjectChallengesContainer>
+            <ProjectTitle>Challenges</ProjectTitle>
+            {challenges.map((challenge)=>(
+                Object.entries(challenge).map(([key, value])=>(
+                    <>
+                    <ProjectFeaturesH2>{ key }</ProjectFeaturesH2>
+                    <ProjectFeaturesP>{ value }</ProjectFeaturesP>
+                    </>
+                ))
+            ))}
+        </ProjectChallengesContainer>
+    )
+}
+
 function Project({ name, introduction, stack, images, features, process, architecture, challenges, link }) {
     
 
@@ -102,6 +219,15 @@ function Project({ name, introduction, stack, images, features, process, archite
             </ProjectDetails>
             <ProjectImages images={ images }>
             </ProjectImages>
+            <ProjectFeatures features={ features }>
+            </ProjectFeatures>
+            <ProjectProcess process={ process }></ProjectProcess>
+            <ProjectArc>
+                <ProjectTitle>Architecture</ProjectTitle>
+                <ProjectArcImg src={ architecture }/>
+            </ProjectArc>
+            <ProjectChallenges challenges={ challenges }></ProjectChallenges>
+            <Button></Button>
         </ProjectContainer>
     )
 }

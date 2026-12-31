@@ -54,7 +54,7 @@ h1 {
 }
 
 #homeImg {
-    background-image: url(src/assets/me.jpg);
+    background-image: url(images/me.jpg);
     margin: 16px;
     width: 100px;
     height: 100px;
@@ -217,11 +217,11 @@ h1 {
 }
 
 #project1 {
-    background-image: url("src/assets/glenmalter.png");
+    background-image: url("images/glenmalter.png");
 }
 
 #project2 {
-    background-image: url("src/assets/battles.png");
+    background-image: url("images/battles.png");
 }
 
 .projectSkills {
