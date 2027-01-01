@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Button from "../components/Button";
 
 const SkillsHome = ["Front-end engineering", "HTML5", "CSS3", "JavaScript", "React", "Node.js", "Stripe", "JSON"]
 
@@ -21,7 +22,7 @@ function Home() {
                     ))}
                 </div>
                 <div id="homeCta">
-                    <button>View my work<img src="/images/arrow.png" /></button>
+                    <button><a href="#projectsMain">View my work</a><img src="/images/arrow.png" /></button>
                     <a href="https://github.com/christianiwanejko1-art" target="_blank"><img class="icon" src="/images/git.png"/></a>
                     <a href="https://uk.linkedin.com/in/christian-iwanejko-0aab181ab" target="_blank"><img class="icon" src="/images/linkedin.png"/></a>      
                 </div>
@@ -72,6 +73,7 @@ function Home() {
                     <h2>Stripe</h2>
                 </div>
                 <p>An online storefront with shopping cart and payment integration.</p>
+                <Button text="View Glenmalter App" link="/projects/glenmalter"></Button>
             </div>
             <div class="project">
                 <div class="projectImgContainer">
@@ -88,6 +90,9 @@ function Home() {
                     <h2>Google Cloud</h2>
                 </div>
                 <p>A full-stack analytics platform featuring automated data collection, battle statistics and interactive data visualisation.</p>
+                <Link to="projects/ravegg">
+                    <Button text="View Rave.gg App" link="/projects/ravegg"></Button>
+                </Link>
             </div>
         </div>
     </div>

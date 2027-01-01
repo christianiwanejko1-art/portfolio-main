@@ -12,7 +12,11 @@ const ProjectDetails = styled.div`
     text-align: center;
     grid-column: 3 / 8;
     padding: 124px 0;
-    `
+
+    @media (max-width: 768px) {
+        grid-column: 1 / 10;
+    }
+`
 
 const ProjectH2 = styled.h2`
     font-size: 40px;
@@ -69,6 +73,18 @@ const ProjectImgContainer = styled.div`
     grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 16px;
     margin-bottom: 124px;
+
+    @media (max-width: 1024px) {
+        grid-column: 1 / 10;
+        padding: 16px;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }  
+
+    @media (max-width: 768px) {
+        grid-column: 1 / 10;
+        padding: 0;
+        grid-template-columns: repeat(1, minmax(0,1fr));
+    }
 `
 
 const ProjectImg = styled.img`
@@ -96,6 +112,11 @@ const ProjectFeaturesContainer = styled.div`
     grid-row: 3;
     grid-column: 3 / 8;
     margin-bottom: 62px;
+
+    @media (max-width: 768px) {
+        grid-column: 1 / 10;
+        margin: 0 32px;
+    }
 `
 
 const ProjectFeaturesH2 = styled.h2`
@@ -147,6 +168,11 @@ const ProjectProcessP = styled.p`
 const ProjectProcessContainer = styled.div`
     grid-column: 3 / 8;
     margin-bottom: 62px;
+
+    @media (max-width: 768px) {
+        grid-column: 1 / 10;
+        margin: 0 32px;
+    }
 `
 
 function ProjectProcess({ process }) {
@@ -164,7 +190,10 @@ function ProjectProcess({ process }) {
 const ProjectArc = styled.div`
     grid-column: 3 / 8;
     margin-bottom: 62px;
-
+    @media (max-width: 768px) {
+        grid-column: 1 / 10;
+        margin: 0 32px;
+    }
 `
 
 const ProjectArcImg = styled.img`
@@ -172,22 +201,28 @@ const ProjectArcImg = styled.img`
     width: 100%;
     object-fit: contain;
     object-position: center;
+    
+    @media (max-width: 768px) {
+        grid-column: 1 / 10;
+        margin: 0;
+    }
 `
 const ProjectChallengesContainer = styled.div`
     grid-column: 3 / 8;
     margin-bottom: 62px;
+
+    @media (max-width: 768px) {
+        grid-column: 1 / 10;
+        margin: 0 32px;
+    }
 `
 
-// function ProjectChallenges({ challenges }) {
-//     return(
-//         <ProjectChallengesContainer>
-//         {challenges.map((challenge)=>(
-//             Object.entries(challenge).map(([key, value]) => (
-//                 <h1>{ key }</h1>
-//             )}
-//         </ProjectChallengesContainer>
-//     )
-// }
+const ProjectLink = styled.a`
+    grid-column: 3 / 8;
+    text-decoration: none;
+    margin-top: 32px;
+    
+`
 
 function ProjectChallenges({ challenges }) {
     return (
@@ -227,7 +262,7 @@ function Project({ name, introduction, stack, images, features, process, archite
                 <ProjectArcImg src={ architecture }/>
             </ProjectArc>
             <ProjectChallenges challenges={ challenges }></ProjectChallenges>
-            <Button></Button>
+            <ProjectLink href={ link } target="_blank"><Button text="View Project"></Button></ProjectLink>
         </ProjectContainer>
     )
 }

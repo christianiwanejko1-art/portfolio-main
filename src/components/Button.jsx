@@ -2,6 +2,8 @@ import styled from "styled-components";
 
 const StyledBtn = styled.button`
     all: unset;
+    text-decoration: none;
+    color: inherit;
     grid-column: 3 / 8;
     padding: 16px;
     width: max-content;
@@ -23,9 +25,9 @@ const StyledImg = styled.img`
     height: auto;
 `
 
-function Button() {
+function Button({ text }) {
     return (
-        <StyledBtn>View live project<StyledImg src="/images/arrow.png" /></StyledBtn>
+        <StyledBtn>{text}<StyledImg src="/images/arrow.png" /></StyledBtn>
     )
 }
 
